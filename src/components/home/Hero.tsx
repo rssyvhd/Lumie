@@ -40,7 +40,6 @@ export function Hero() {
           alt="شمع دست‌ساز لومیه در حال سوختن روی میز چوبی تاریک"
           className="h-[112%] w-full object-cover object-center will-change-transform"
           style={{ transform: `translate3d(0, ${Math.min(scrollY * 0.18, 140)}px, 0) scale(1.04)` }}
-          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brown via-brown/55 to-brown/35" />
         <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_120%,rgba(217,140,74,0.28),transparent_60%)]" />
