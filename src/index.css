@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Persian typography ---------- */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Latin display face for the LUMIÉ wordmark */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/CormorantGaramond-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/CormorantGaramond-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/CormorantGaramond-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/CormorantGaramond-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Keep in-page anchors clear of the fixed header */
+  section[id],
+  [id]:target {
+    scroll-margin-top: 6.5rem;
+  }
+
+  body {
+    @apply bg-cream font-sans text-brown antialiased;
+    line-height: 1.75;
+    font-feature-settings: 'ss01' on;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(185, 154, 104, 0.32);
+    color: #38291f;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b99a68;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-color: rgba(185, 154, 104, 0.5) transparent;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f5efe6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(185, 154, 104, 0.45);
+    border-radius: 999px;
+    border: 3px solid #f5efe6;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(142, 111, 62, 0.65);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .hairline {
+    @apply border border-gold/30;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.32em] text-gold-deep;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Radial "candle lit" bloom used on hover of cards and buttons */
+  .bloom {
+    position: relative;
+    isolation: isolate;
+  }
+  .bloom::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: radial-gradient(120% 90% at 50% 0%, rgba(217, 140, 74, 0.28), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.55s ease;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .bloom:hover::before,
+  .bloom:focus-within::before {
+    opacity: 1;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-medium text-brown;
+  }
+
+  .field-control {
+    @apply w-full rounded-xl border border-brown/15 bg-porcelain px-4 py-3 text-[0.95rem] text-brown placeholder:text-brown/40 transition-colors duration-300;
+  }
+  .field-control:hover {
+    @apply border-brown/30;
+  }
+  .field-control:focus {
+    @apply border-gold outline-none ring-1 ring-gold/40;
+  }
+  .field-control[aria-invalid='true'] {
+    border-color: rgba(169, 96, 106, 0.75);
+  }
+
+  .text-shadow-warm {
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .grain-overlay {
+    background-image: var(--tw-gradient-to, none);
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 62%, transparent 100%);
+  }
+  .writing-vertical {
+    writing-mode: vertical-rl;
+  }
+}
