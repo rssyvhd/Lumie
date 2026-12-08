@@ -62,7 +62,7 @@ export function FeaturedCategories() {
                       />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-brown via-brown/25 to-transparent" />
-                    <div className="absolute inset-x-5 bottom-5 text-cream">
+                    <div className="absolute inset-x-4 bottom-4 text-cream sm:inset-x-5 sm:bottom-5">
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-lg font-semibold">{category.title}</h3>
                         <span className="rounded-full border border-cream/25 px-2 py-0.5 text-[0.65rem] text-cream/70">

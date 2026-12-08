@@ -23,7 +23,7 @@ export function SpecialCollection() {
             <div className="absolute inset-0 bg-gradient-to-l from-brown/95 via-brown/80 to-brown/35" />
             <div aria-hidden className="absolute -bottom-24 end-1/4 h-64 w-64 rounded-full bg-ember/20 blur-[110px]" />
 
-            <div className="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:p-16">
+            <div className="relative grid gap-8 p-6 sm:gap-10 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:p-16">
               <div className="max-w-lg text-cream">
                 <span className="eyebrow text-gold-light">
                   <span aria-hidden className="h-px w-8 bg-gold-light/60" />

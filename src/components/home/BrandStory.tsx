@@ -13,7 +13,7 @@ export function BrandStory() {
   return (
     <section className="relative overflow-hidden bg-cream py-20 sm:py-24 lg:py-32">
       <div className="shell">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+        <div className="grid items-center gap-10 sm:gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
           <Reveal>
             <div className="relative">
               <div className="relative overflow-hidden rounded-[1.6rem]">
