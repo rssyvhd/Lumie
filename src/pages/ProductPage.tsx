@@ -189,10 +189,14 @@ export default function ProductPage() {
           </dl>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <QuantityStepper value={quantity} onChange={setQuantity} max={10} />
+            <QuantityStepper
+              value={Math.min(quantity, Math.max(1, product.stock))}
+              onChange={setQuantity}
+              max={Math.max(1, Math.min(10, product.stock))}
+            />
             <Button
               size="lg"
-              onClick={() => addItem(product.id, quantity)}
+              onClick={() => void addItem(product.id, quantity)}
               disabled={!product.inStock}
               className="flex-1 sm:flex-none"
             >

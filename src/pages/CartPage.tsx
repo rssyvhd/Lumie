@@ -5,10 +5,12 @@ import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { useCart } from '@/features/cart/CartProvider'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { formatToman, toPersianDigits } from '@/lib/utils'
 
 export default function CartPage() {
-  const { items, subtotal, count, setQuantity, removeItem, clearCart } = useCart()
+  const { items, subtotal, count, setQuantity, removeItem, clearCart, notice, dismissNotice } = useCart()
+  const { user } = useAuth()
 
   return (
     <>
@@ -24,6 +26,17 @@ export default function CartPage() {
 
       <section className="bg-cream py-12 sm:py-16">
         <div className="shell">
+          {notice ? (
+            <p
+              role="alert"
+              className="mb-6 flex items-start justify-between gap-4 rounded-xl bg-rose/10 px-4 py-3 text-xs leading-relaxed text-rose"
+            >
+              <span>{notice}</span>
+              <button type="button" onClick={dismissNotice} className="shrink-0 text-[0.7rem] underline">
+                بستن
+              </button>
+            </p>
+          ) : null}
           {items.length === 0 ? (
             <EmptyState
               title="سبد خرید خالی است"
@@ -76,8 +89,8 @@ export default function CartPage() {
                         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
                           <QuantityStepper
                             value={item.quantity}
-                            onChange={(next) => setQuantity(item.productId, next)}
-                            max={10}
+                            onChange={(next) => void setQuantity(item.productId, next)}
+                            max={Math.max(1, Math.min(10, item.product.stock))}
                           />
                           <span className="text-[0.95rem] font-semibold text-brown">{formatToman(item.lineTotal)}</span>
                         </div>
@@ -118,7 +131,7 @@ export default function CartPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <dt className="text-brown/55">هزینه ارسال</dt>
-                    <dd className="text-brown/50">در مرحله پرداخت</dd>
+                    <dd className="text-emerald-800">رایگان</dd>
                   </div>
                   <div className="flex items-center justify-between border-t border-brown/10 pt-3 text-base font-semibold">
                     <dt className="text-brown">مبلغ قابل پرداخت</dt>
@@ -126,21 +139,21 @@ export default function CartPage() {
                   </div>
                 </dl>
 
-                <button
-                  type="button"
-                  disabled
-                  aria-describedby="checkout-note"
-                  className="mt-6 w-full cursor-not-allowed rounded-full bg-brown/40 px-6 py-3.5 text-sm font-medium text-cream"
-                >
-                  پرداخت — به‌زودی فعال می‌شود
-                </button>
-                <p id="checkout-note" className="mt-3 text-center text-[0.7rem] leading-relaxed text-brown/45">
-                  درگاه پرداخت هنوز متصل نشده است؛ در این مرحله سفارش ثبت و پرداختی انجام نمی‌شود.
-                </p>
+                {user ? (
+                  <Button to="/checkout" fullWidth className="mt-6">
+                    ادامه و ثبت سفارش
+                    <ArrowUpLeft className="h-4 w-4" strokeWidth={1.7} />
+                  </Button>
+                ) : (
+                  <Button to="/login" state={{ from: '/checkout' }} fullWidth className="mt-6">
+                    ورود برای ثبت سفارش
+                    <ArrowUpLeft className="h-4 w-4" strokeWidth={1.7} />
+                  </Button>
+                )}
 
                 <div className="mt-6 rounded-xl bg-cream/70 px-4 py-3 text-[0.7rem] leading-relaxed text-brown/55">
                   <ArrowUpLeft className="me-1 inline h-3.5 w-3.5 text-gold-deep" strokeWidth={1.6} />
-                  برای پیگیری سفارش‌ها، حساب کاربری خود را بسازید یا وارد شوید.
+                  پرداخت هنگام تحویل انجام می‌شود. سبد خرید کاربران واردشده روی حسابشان ذخیره می‌شود.
                 </div>
               </aside>
             </div>

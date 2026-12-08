@@ -41,7 +41,7 @@ export function BestSellers() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-x-6 gap-y-10 sm:mt-12 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-4">
           {products.length === 0
             ? Array.from({ length: 4 }).map((_, index) => (
                 <div key={index} className="space-y-4">

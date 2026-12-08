@@ -1,4 +1,5 @@
 import { categories, products } from '@/data/products'
+import { supabase } from '@/lib/supabase'
 import type { Category, Product, SortKey } from '@/types'
 
 export interface ProductQuery {
@@ -37,6 +38,37 @@ function sortProducts(items: Product[], sort: SortKey = 'featured'): Product[] {
 }
 
 /**
+ * Overlay the trusted price and stock from the `products` table.
+ *
+ * The catalogue file owns copy and imagery; money and availability always come
+ * from the database, so a price edited in Supabase is what the shop shows and
+ * what `place_order()` charges. Without a configured project (or before the
+ * commerce migration runs) the seed values are used as-is.
+ */
+async function withTrustedCommerce(items: Product[]): Promise<Product[]> {
+  if (!supabase || items.length === 0) return items
+
+  const { data, error } = await supabase
+    .from('products')
+    .select('id, price, stock_quantity')
+    .in('id', items.map((item) => item.id))
+
+  if (error || !data) return items
+
+  const rows = new Map(data.map((row) => [String(row.id), row]))
+  return items.map((product) => {
+    const row = rows.get(product.id)
+    if (!row) return product
+    return {
+      ...product,
+      price: row.price,
+      stock: row.stock_quantity,
+      inStock: row.stock_quantity > 0,
+    }
+  })
+}
+
+/**
  * Data access boundary for the shop.
  *
  * Everything is async on purpose: replacing the body of these functions with
@@ -63,21 +95,30 @@ export async function fetchProducts(query: ProductQuery = {}): Promise<ProductPa
   const start = (page - 1) * perPage
   const slice = items.slice(start, start + perPage)
 
-  return { items: slice, total, page, perPage, hasMore: start + slice.length < total }
+  return {
+    items: await withTrustedCommerce(slice),
+    total,
+    page,
+    perPage,
+    hasMore: start + slice.length < total,
+  }
 }
 
 export async function fetchProductById(id: string): Promise<Product | null> {
-  return products.find((product) => product.id === id) ?? null
+  const found = products.find((product) => product.id === id) ?? null
+  if (!found) return null
+  const [trusted] = await withTrustedCommerce([found])
+  return trusted
 }
 
 export async function fetchRelatedProducts(product: Product, limit = 3): Promise<Product[]> {
   const sameCategory = products.filter((item) => item.id !== product.id && item.category === product.category)
   const others = products.filter((item) => item.id !== product.id && item.category !== product.category)
-  return [...sameCategory, ...others].slice(0, limit)
+  return withTrustedCommerce([...sameCategory, ...others].slice(0, limit))
 }
 
 export async function fetchBestSellers(limit = 4): Promise<Product[]> {
-  return sortProducts(products, 'popular').slice(0, limit)
+  return withTrustedCommerce(sortProducts(products, 'popular').slice(0, limit))
 }
 
 export async function fetchCategories(): Promise<(Category & { count: number })[]> {

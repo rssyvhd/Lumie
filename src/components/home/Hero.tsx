@@ -31,7 +31,7 @@ export function Hero() {
       ref={sectionRef}
       onPointerMove={handlePointer}
       onPointerLeave={() => setPointer((current) => ({ ...current, active: false }))}
-      className="relative isolate flex min-h-[42rem] items-center overflow-hidden bg-brown pt-24 sm:min-h-[46rem] lg:min-h-[92vh]"
+      className="relative isolate flex min-h-[38rem] items-center overflow-hidden bg-brown pt-24 sm:min-h-[44rem] lg:min-h-[92vh]"
       aria-labelledby="hero-title"
     >
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -79,7 +79,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-7 text-[clamp(2.4rem,7vw,4.6rem)] font-bold leading-[1.28] tracking-tight text-shadow-warm"
+            className="mt-6 text-[clamp(2.15rem,7vw,4.6rem)] font-bold leading-[1.3] tracking-tight text-shadow-warm sm:mt-7 sm:leading-[1.28]"
           >
             روشنایی،
             <br />
@@ -90,7 +90,7 @@ export function Hero() {
             لحظه‌هایت را با عطر و نور زیباتر کن
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
             <Button to="/shop" size="lg" variant="light">
               خرید از مجموعه
               <ArrowUpLeft className="h-4 w-4 transition-transform duration-500 group-hover:-translate-x-1" strokeWidth={1.7} />
@@ -100,7 +100,7 @@ export function Hero() {
             </Button>
           </div>
 
-          <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-cream/15 pt-6">
+          <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-cream/15 pt-6 sm:mt-14 sm:gap-6">
             {[
               { value: `${toPersianDigits(50)}+`, label: 'ساعت سوخت' },
               { value: `${toPersianDigits(100)}٪`, label: 'موم سویا' },

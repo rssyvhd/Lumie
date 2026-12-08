@@ -7,6 +7,8 @@ import ShopPage from '@/pages/ShopPage'
 import ProductPage from '@/pages/ProductPage'
 import CategoriesPage from '@/pages/CategoriesPage'
 import CartPage from '@/pages/CartPage'
+import CheckoutPage from '@/pages/CheckoutPage'
+import OrdersPage from '@/pages/OrdersPage'
 import AboutPage from '@/pages/AboutPage'
 import ContactPage from '@/pages/ContactPage'
 import ProfilePage from '@/pages/ProfilePage'
@@ -26,6 +28,22 @@ export default function App() {
         <Route path="product/:id" element={<ProductPage />} />
         <Route path="categories" element={<CategoriesPage />} />
         <Route path="cart" element={<CartPage />} />
+        <Route
+          path="checkout"
+          element={
+            <RequireAuth>
+              <CheckoutPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="orders"
+          element={
+            <RequireAuth>
+              <OrdersPage />
+            </RequireAuth>
+          }
+        />
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route
