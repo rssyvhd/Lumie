@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { cn, formatToman, toPersianDigits } from '@/lib/utils'
 
 export function CartDrawer() {
-  const { items, isOpen, closeCart, subtotal, count, setQuantity, removeItem } = useCart()
+  const { items, isOpen, closeCart, subtotal, count, setQuantity, removeItem, notice, dismissNotice } = useCart()
   const { pathname } = useLocation()
 
   // Never leave the drawer covering a page the visitor just navigated to.
@@ -103,8 +103,8 @@ export function CartDrawer() {
                     <div className="mt-auto flex items-center justify-between gap-2 pt-3">
                       <QuantityStepper
                         value={item.quantity}
-                        onChange={(next) => setQuantity(item.productId, next)}
-                        max={10}
+                        onChange={(next) => void setQuantity(item.productId, next)}
+                        max={Math.max(1, Math.min(10, item.product.stock))}
                         className="scale-90 origin-right"
                       />
                       <span className="text-sm font-medium text-brown">{formatToman(item.lineTotal)}</span>
@@ -115,6 +115,14 @@ export function CartDrawer() {
             </ul>
 
             <div className="border-t border-gold/20 bg-porcelain/60 px-6 py-5">
+              {notice ? (
+                <p role="alert" className="mb-3 rounded-xl bg-rose/10 px-3 py-2 text-[0.7rem] leading-relaxed text-rose">
+                  {notice}
+                  <button type="button" onClick={dismissNotice} className="ms-2 underline">
+                    بستن
+                  </button>
+                </p>
+              ) : null}
               <div className="flex items-center justify-between text-sm">
                 <span className="text-brown/60">جمع سبد</span>
                 <span className="font-semibold text-brown">{formatToman(subtotal)}</span>

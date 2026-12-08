@@ -26,6 +26,8 @@ export interface Product {
   isNew?: boolean
   badge?: string
   inStock: boolean
+  /** Units available. The `products` table is the trusted source at checkout time. */
+  stock: number
 }
 
 export interface Category {
@@ -52,3 +54,30 @@ export interface Profile {
 }
 
 export type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'newest' | 'popular'
+
+export type OrderStatus = 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
+
+export interface OrderItem {
+  id: string
+  order_id: string
+  product_id: string
+  product_name: string
+  unit_price: number
+  quantity: number
+  line_total: number
+}
+
+export interface Order {
+  id: string
+  order_number: string
+  status: OrderStatus
+  customer_name: string
+  phone: string
+  shipping_address: string
+  subtotal: number
+  shipping_cost: number
+  total: number
+  payment_method: 'cash_on_delivery' | 'manual'
+  created_at: string
+  order_items: OrderItem[]
+}

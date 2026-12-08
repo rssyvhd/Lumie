@@ -4,7 +4,6 @@ import { ArrowUpLeft, CheckCircle2, LogOut, Package, Shield, User } from 'lucide
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { Badge } from '@/components/ui/Badge'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { translateAuthError } from '@/features/auth/authErrors'
@@ -90,13 +89,16 @@ export default function ProfilePage() {
                 <User className="h-4 w-4" strokeWidth={1.6} />
                 اطلاعات حساب
               </span>
-              <span className="flex items-center justify-between rounded-xl px-3 py-2.5 text-brown/50">
+              <Link
+                to="/orders"
+                className="flex items-center justify-between rounded-xl px-3 py-2.5 text-brown/70 transition-colors hover:bg-brown/5 hover:text-brown"
+              >
                 <span className="flex items-center gap-2.5">
                   <Package className="h-4 w-4" strokeWidth={1.6} />
                   سفارش‌های من
                 </span>
-                <span className="text-[0.65rem]">به‌زودی</span>
-              </span>
+                <ArrowUpLeft className="h-3.5 w-3.5" strokeWidth={1.7} />
+              </Link>
               {role === 'admin' ? (
                 <Link
                   to="/admin"
@@ -193,21 +195,19 @@ export default function ProfilePage() {
               </dl>
             </section>
 
-            <section>
-              <h2 className="text-base font-semibold text-brown">سفارش‌های من</h2>
-              <p className="mt-1 text-xs text-brown/50">تاریخچه سفارش‌ها پس از اتصال درگاه پرداخت در این بخش نمایش داده می‌شود.</p>
-              <EmptyState
-                className="mt-5"
-                icon={<Package className="h-5 w-5" strokeWidth={1.4} />}
-                title="هنوز سفارشی ثبت نشده است"
-                description="پس از فعال‌شدن پرداخت، همه سفارش‌ها با وضعیت ارسال در همین صفحه قابل پیگیری خواهند بود."
-                action={
-                  <Button to="/shop" size="sm" variant="outline">
-                    مشاهده مجموعه
-                    <ArrowUpLeft className="h-4 w-4" strokeWidth={1.7} />
-                  </Button>
-                }
-              />
+            <section className="rounded-[1.4rem] border border-brown/10 bg-porcelain p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-base font-semibold text-brown">سفارش‌های من</h2>
+                  <p className="mt-1 text-xs text-brown/50">
+                    تاریخچه سفارش‌ها، اقلام و وضعیت لحظه‌ای هر سفارش را ببینید.
+                  </p>
+                </div>
+                <Button to="/orders" size="sm" variant="outline">
+                  مشاهده سفارش‌ها
+                  <ArrowUpLeft className="h-4 w-4" strokeWidth={1.7} />
+                </Button>
+              </div>
             </section>
 
             <section className="rounded-[1.4rem] border border-brown/10 bg-porcelain p-6">

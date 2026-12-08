@@ -27,6 +27,7 @@ export const products: Product[] = [
     popularity: 98,
     badge: 'پرفروش',
     inStock: true,
+    stock: 12,
   },
   {
     id: 'bagh-maryam',
@@ -44,6 +45,7 @@ export const products: Product[] = [
     wick: 'فتیله پنبه‌ای',
     popularity: 91,
     inStock: true,
+    stock: 12,
   },
   {
     id: 'khak-res',
@@ -62,6 +64,7 @@ export const products: Product[] = [
     popularity: 84,
     isNew: true,
     inStock: true,
+    stock: 8,
   },
   {
     id: 'shab-kavir',
@@ -81,6 +84,7 @@ export const products: Product[] = [
     popularity: 95,
     badge: 'ویژه',
     inStock: true,
+    stock: 10,
   },
   {
     id: 'mah-o-ayeneh',
@@ -99,6 +103,7 @@ export const products: Product[] = [
     popularity: 76,
     isNew: true,
     inStock: true,
+    stock: 6,
   },
   {
     id: 'chai-sefid',
@@ -116,6 +121,7 @@ export const products: Product[] = [
     wick: 'فتیله پنبه‌ای',
     popularity: 72,
     inStock: true,
+    stock: 14,
   },
   {
     id: 'koohsetan',
@@ -133,6 +139,7 @@ export const products: Product[] = [
     wick: 'سه فتیله پنبه‌ای',
     popularity: 80,
     inStock: true,
+    stock: 9,
   },
   {
     id: 'baran-bahari',
@@ -151,6 +158,7 @@ export const products: Product[] = [
     wick: 'فتیله پنبه‌ای',
     popularity: 88,
     inStock: true,
+    stock: 12,
   },
   {
     id: 'jabeh-noor',
@@ -169,6 +177,7 @@ export const products: Product[] = [
     popularity: 93,
     badge: 'ست هدیه',
     inStock: true,
+    stock: 5,
   },
   {
     id: 'sotoon-talaei',
@@ -186,6 +195,7 @@ export const products: Product[] = [
     wick: 'فتیله پنبه‌ای',
     popularity: 68,
     inStock: true,
+    stock: 7,
   },
   {
     id: 'cafe-lumie',
@@ -203,6 +213,7 @@ export const products: Product[] = [
     wick: 'فتیله پنبه‌ای',
     popularity: 86,
     inStock: true,
+    stock: 11,
   },
   {
     id: 'do-nafareh',
@@ -220,6 +231,7 @@ export const products: Product[] = [
     wick: 'فتیله پنبه‌ای',
     popularity: 78,
     inStock: false,
+    stock: 0,
   },
 ]
 
